@@ -2,13 +2,13 @@ export function AboutSection() {
   return (
     <section className="flex flex-col">
       <span className="text-foreground/60 text-lg">Who we are?</span>
-      <h2 className="text-xl font-medium text-balance mt-1">
+      <h2 className="mt-1 text-balance font-medium text-xl">
         Shaping the future templates.
       </h2>
 
-      <span className="border-b-2 border-border border-dashed mt-6" />
+      <span className="mt-6 border-border border-b-2 border-dashed" />
 
-      <div className="flex flex-col gap-6 mt-10 text-foreground/60 leading-relaxed!">
+      <div className="mt-10 flex flex-col gap-6 text-foreground/60 leading-relaxed!">
         <p>
           Creevoo is a team of{" "}
           <span className="text-foreground">designers and developers</span> who
@@ -48,12 +48,12 @@ export function AboutSection() {
         </p>
       </div>
 
-      <div className="flex flex-col mt-10 gap-1">
+      <div className="mt-10 flex flex-col gap-1">
         <span className="font-medium">Creevoo Design Team</span>
-        <p className="font-mono text-xs text-foreground/40 font-medium">
+        <p className="font-medium font-mono text-foreground/40 text-xs">
           Stunning website templates
         </p>
       </div>
     </section>
-  )
+  );
 }

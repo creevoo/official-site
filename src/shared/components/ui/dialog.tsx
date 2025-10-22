@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { mergeClass } from "@shared/libs"
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { mergeClass } from "@shared/libs";
+import type * as React from "react";
 
-const Dialog = DialogPrimitive.Root
+const Dialog = DialogPrimitive.Root;
 
-const DialogTrigger = DialogPrimitive.Trigger
+const DialogTrigger = DialogPrimitive.Trigger;
 
-const DialogPortal = DialogPrimitive.Portal
+const DialogPortal = DialogPrimitive.Portal;
 
-const DialogClose = DialogPrimitive.Close
+const DialogClose = DialogPrimitive.Close;
 
 const DialogOverlay = ({
   ref,
@@ -19,18 +19,18 @@ const DialogOverlay = ({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & {
   ref?: React.RefObject<React.ComponentRef<
     typeof DialogPrimitive.Overlay
-  > | null>
+  > | null>;
 }) => (
   <DialogPrimitive.Overlay
-    ref={ref}
     className={mergeClass(
-      "fixed inset-0 z-20 bg-black/50  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-      className,
+      "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-20 bg-black/50 data-[state=closed]:animate-out data-[state=open]:animate-in",
+      className
     )}
+    ref={ref}
     {...props}
   />
-)
-DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
+);
+DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const DialogContent = ({
   ref,
@@ -40,28 +40,28 @@ const DialogContent = ({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
   ref?: React.RefObject<React.ComponentRef<
     typeof DialogPrimitive.Content
-  > | null>
+  > | null>;
 }) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
-      ref={ref}
       className={mergeClass(
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] border border-border bg-surface p-1 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-top-[48%] rounded-2xl",
-        className,
+        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-top-[48%] fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-2xl border border-border bg-surface p-1 duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in",
+        className
       )}
+      ref={ref}
       {...props}
     >
-      <div className="flex flex-col h-full w-full p-5 border-2 border-border border-dashed rounded-xl">
+      <div className="flex h-full w-full flex-col rounded-xl border-2 border-border border-dashed p-5">
         {children}
-        <DialogPrimitive.Close className="absolute right-3 top-3 bg-secondary text-sm font-medium px-3 py-2 rounded-full cursor-pointer transition-all duration-300 hover:-translate-y-1">
+        <DialogPrimitive.Close className="hover:-translate-y-1 absolute top-3 right-3 cursor-pointer rounded-full bg-secondary px-3 py-2 font-medium text-sm transition-all duration-300">
           Close
         </DialogPrimitive.Close>
       </div>
     </DialogPrimitive.Content>
   </DialogPortal>
-)
-DialogContent.displayName = DialogPrimitive.Content.displayName
+);
+DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({
   className,
@@ -69,13 +69,13 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={mergeClass(
-      "flex flex-col space-y-1.5 text-center tablet:text-left",
-      className,
+      "flex flex-col space-y-1.5 tablet:text-left text-center",
+      className
     )}
     {...props}
   />
-)
-DialogHeader.displayName = "DialogHeader"
+);
+DialogHeader.displayName = "DialogHeader";
 
 const DialogFooter = ({
   className,
@@ -83,31 +83,33 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={mergeClass(
-      "flex flex-col-reverse tablet:flex-row tablet:justify-end tablet:space-x-2",
-      className,
+      "flex tablet:flex-row flex-col-reverse tablet:justify-end tablet:space-x-2",
+      className
     )}
     {...props}
   />
-)
-DialogFooter.displayName = "DialogFooter"
+);
+DialogFooter.displayName = "DialogFooter";
 
 const DialogTitle = ({
   ref,
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title> & {
-  ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Title> | null>
+  ref?: React.RefObject<React.ComponentRef<
+    typeof DialogPrimitive.Title
+  > | null>;
 }) => (
   <DialogPrimitive.Title
-    ref={ref}
     className={mergeClass(
-      "text-lg font-medium leading-none tracking-tight",
-      className,
+      "font-medium text-lg leading-none tracking-tight",
+      className
     )}
+    ref={ref}
     {...props}
   />
-)
-DialogTitle.displayName = DialogPrimitive.Title.displayName
+);
+DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
 const DialogDescription = ({
   ref,
@@ -116,15 +118,15 @@ const DialogDescription = ({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description> & {
   ref?: React.RefObject<React.ComponentRef<
     typeof DialogPrimitive.Description
-  > | null>
+  > | null>;
 }) => (
   <DialogPrimitive.Description
+    className={mergeClass("text-foreground/60 text-sm", className)}
     ref={ref}
-    className={mergeClass("text-sm text-foreground/60", className)}
     {...props}
   />
-)
-DialogDescription.displayName = DialogPrimitive.Description.displayName
+);
+DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
 export {
   Dialog,
@@ -137,4 +139,4 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-}
+};

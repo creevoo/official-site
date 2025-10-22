@@ -1,5 +1,5 @@
-import * as newsletterService from "./newsletter-service"
+import * as newsletterService from "./newsletter-service";
 
-export * from "./waitlist-form"
+export * from "./waitlist-form";
 
-export { newsletterService }
+export { newsletterService };

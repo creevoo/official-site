@@ -4,34 +4,34 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@shared/components"
+} from "@shared/components";
 
-interface Props {
-  open: boolean
-  onOpenChange: (state: boolean) => void
-}
+type Props = {
+  open: boolean;
+  onOpenChange: (state: boolean) => void;
+};
 
 export function SuccessJoinWaitlistDialog({ open, onOpenChange }: Props) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>🎉 Hurray, you're awesome</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col mt-6">
+        <div className="mt-6 flex flex-col">
           <ArticleContent>
             <p>
               Thank you so much to join the waiting list. We'll send you
               something when creevoo is launching.
             </p>
 
-            <span className="font-mono text-accent tracking-tight text-sm">
+            <span className="font-mono text-accent text-sm tracking-tight">
               Creevoo, awesome template
             </span>
           </ArticleContent>
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

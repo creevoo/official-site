@@ -1,7 +1,6 @@
-import { Accordion, SectionLabel } from "@shared/components"
-import { FAQItem } from "./faq-item"
-import type { FAQData } from "./faq-item"
-import * as motion from "motion/react-client"
+import { Accordion, SectionLabel } from "@shared/components";
+import type { FAQData } from "./faq-item";
+import { FAQItem } from "./faq-item";
 
 const faqs: FAQData[] = [
   {
@@ -29,40 +28,34 @@ const faqs: FAQData[] = [
     answer:
       "Yes, our templates are optimized for SEO, including proper semantic structure, meta tags, and fast load times to ensure better search engine rankings.",
   },
-]
+];
 
 export function FAQSection() {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 200 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "linear" }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      className="flex flex-col"
-    >
+    <section className="flex flex-col">
       <div className="flex items-center gap-2">
         <SectionLabel>FAQ</SectionLabel>
       </div>
-      <h2 className="text-xl font-medium text-balance mt-4">
+      <h2 className="mt-4 text-balance font-medium text-xl">
         Most asked questions
         <br />
         by folks
       </h2>
-      <p className="text-foreground/60 leading-relaxed! mt-3 text-pretty target:text-balance">
+      <p className="mt-3 text-pretty text-foreground/60 leading-relaxed! target:text-balance">
         Get answers to commonly asked questions.
       </p>
 
-      <div className="flex items-center mt-10">
+      <div className="mt-10 flex items-center">
         <Accordion
-          type="single"
+          className="flex w-full flex-col gap-2"
           collapsible={true}
-          className="flex flex-col gap-2 w-full"
+          type="single"
         >
           {faqs.map((faq, index) => (
-            <FAQItem key={index} faq={faq} position={index + 1} />
+            <FAQItem faq={faq} key={index} position={index + 1} />
           ))}
         </Accordion>
       </div>
-    </motion.section>
-  )
+    </section>
+  );
 }

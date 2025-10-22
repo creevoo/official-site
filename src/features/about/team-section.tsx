@@ -1,16 +1,14 @@
-import { Link } from "react-router"
-
 export function TeamSection() {
   return (
     <section className="flex flex-col">
       <span className="text-foreground/60 text-lg">Meet our team.</span>
-      <h2 className="text-xl font-medium text-balance mt-1">
+      <h2 className="mt-1 text-balance font-medium text-xl">
         Meet Creevoo templates crafter.
       </h2>
 
-      <span className="border-b-2 border-border border-dashed mt-6" />
+      <span className="mt-6 border-border border-b-2 border-dashed" />
 
-      <div className="flex flex-col gap-6 mt-10 text-foreground/60 leading-relaxed!">
+      <div className="mt-10 flex flex-col gap-6 text-foreground/60 leading-relaxed!">
         <p>
           Meet with our teams who loves to create beautiful and functional
           website templates. Our team is made up of designers and developers
@@ -24,16 +22,17 @@ export function TeamSection() {
         </p>
       </div>
 
-      <div className="flex flex-col mt-10 ml-2">
-        <Link
-          to={"https://nyomansunima.one"}
-          target="_blank"
+      <div className="mt-10 ml-2 flex flex-col">
+        <a
           className="flex items-center gap-2 transition-all duration-300 hover:text-foreground/60"
+          href={"https://nyomansunima.one"}
+          rel="noopener"
+          target="_blank"
         >
           <i className="fi fi-rr-circle-small" />
           Nyoman Sunima (Founder)
-        </Link>
+        </a>
       </div>
     </section>
-  )
+  );
 }

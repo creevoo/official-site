@@ -1,40 +1,39 @@
-import { Link } from "react-router"
-import { Logo } from "./logo"
-import { Button } from "./ui/button"
+import { Logo } from "./logo";
+import { Button } from "./ui/button";
 
-interface NavItemProps {
-  href: string
-  children: React.ReactNode
-}
+type NavItemProps = {
+  href: string;
+  children: React.ReactNode;
+};
 
 function Brand() {
   return (
-    <Link
-      to={"/"}
-      className="transition-all duration-300 hover:-translate-x-1 flex items-center text-sm"
+    <a
+      className="hover:-translate-x-1 flex items-center text-sm transition-all duration-300"
+      href={"/"}
     >
-      <Logo width={40} height={40} />
+      <Logo height={40} width={40} />
       <span className="font-medium">Creevoo</span>
-    </Link>
-  )
+    </a>
+  );
 }
 
 function NavItem({ children, href }: NavItemProps) {
   return (
     <li className="flex items-center text-sm">
-      <Link
-        to={href}
-        className="flex items-center gap-2 transition-all duration-300 text-foreground/60 hover:text-foreground hover:-translate-y-1"
+      <a
+        className="hover:-translate-y-1 flex items-center gap-2 text-foreground/60 transition-all duration-300 hover:text-foreground"
+        href={href}
       >
         {children}
-      </Link>
+      </a>
     </li>
-  )
+  );
 }
 
 function Navigation() {
   return (
-    <nav className="hidden tablet:flex">
+    <nav className="tablet:flex hidden">
       <ul className="flex items-center gap-6">
         <NavItem href={"/"}>Templates</NavItem>
         <NavItem href={"/"}>Components</NavItem>
@@ -43,7 +42,7 @@ function Navigation() {
         <NavItem href={"/about"}>About</NavItem>
       </ul>
     </nav>
-  )
+  );
 }
 
 function Actions() {
@@ -54,15 +53,15 @@ function Actions() {
         Unlock full access
       </Button>
     </div>
-  )
+  );
 }
 
 export function Header() {
   return (
-    <header className="flex items-center justify-between gap-10 h-24 px-5 tablet:px-12">
+    <header className="flex h-24 items-center justify-between gap-10 px-5 tablet:px-12">
       <Brand />
       <Navigation />
       <Actions />
     </header>
-  )
+  );
 }

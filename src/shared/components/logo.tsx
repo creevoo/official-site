@@ -1,15 +1,17 @@
-interface LogoProps {
-  width?: number
-  height?: number
-}
+type LogoProps = {
+  width?: number;
+  height?: number;
+};
 
 export function Logo({ height = 40, width = 40 }: LogoProps) {
   return (
     <svg
-      width={width}
-      height={height}
-      viewBox="0 0 512 512"
+      aria-label="Logo"
       fill="none"
+      height={height}
+      role="img"
+      viewBox="0 0 512 512"
+      width={width}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
@@ -45,5 +47,5 @@ export function Logo({ height = 40, width = 40 }: LogoProps) {
         strokeWidth="16"
       />
     </svg>
-  )
+  );
 }

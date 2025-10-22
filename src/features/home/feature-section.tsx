@@ -1,15 +1,14 @@
-import { SectionLabel } from "@shared/components"
-import * as motion from "motion/react-client"
+import { SectionLabel } from "@shared/components";
 
-interface Feature {
-  title: string
-  description: string
-  icon: string
-}
+type Feature = {
+  title: string;
+  description: string;
+  icon: string;
+};
 
-interface FeatureItemProps {
-  feature: Feature
-}
+type FeatureItemProps = {
+  feature: Feature;
+};
 
 const features: Feature[] = [
   {
@@ -48,49 +47,43 @@ const features: Feature[] = [
       "You can get full support from the creators of this website template.",
     icon: "fi fi-rr-phone-call",
   },
-]
+];
 
 function FeatureItem({ feature }: FeatureItemProps) {
-  const { title, description, icon } = feature
+  const { title, description, icon } = feature;
   return (
-    <div className="flex flex-col col-span-1 border-l border-border pl-4 transition-all duration-300 hover:-translate-y-1 relative cursor-pointer">
-      <h3 className="font-medium flex items-center gap-2">
+    <div className="hover:-translate-y-1 relative col-span-1 flex cursor-pointer flex-col border-border border-l pl-4 transition-all duration-300">
+      <h3 className="flex items-center gap-2 font-medium">
         <i className={`${icon}`} />
         {title}
       </h3>
-      <p className="text-sm text-foreground/60 mt-2">{description}</p>
-      <span className="h-4 w-[2px] bg-primary rounded-full absolute -left-[1px] top-1" />
+      <p className="mt-2 text-foreground/60 text-sm">{description}</p>
+      <span className="-left-[1px] absolute top-1 h-4 w-[2px] rounded-full bg-primary" />
     </div>
-  )
+  );
 }
 
 export function FeatureSection() {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 200 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "linear" }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      className="flex flex-col"
-    >
+    <section className="flex flex-col">
       <div className="flex items-center gap-2">
         <SectionLabel>Core features</SectionLabel>
       </div>
-      <h2 className="text-xl font-medium text-balance mt-4">
+      <h2 className="mt-4 text-balance font-medium text-xl">
         Craft website faster
         <br />
         and smarter
       </h2>
-      <p className="text-foreground/60 leading-relaxed! mt-3 text-pretty tablet:text-balance">
+      <p className="mt-3 tablet:text-balance text-pretty text-foreground/60 leading-relaxed!">
         Complete projects 10x faster, take on more clients, and free up your
         time to work on more important things.
       </p>
 
-      <div className="grid grid-cols-1 tablet:grid-cols-2 gap-x-3 gap-y-10 mt-10">
+      <div className="mt-10 grid grid-cols-1 tablet:grid-cols-2 gap-x-3 gap-y-10">
         {features.map((feat, i) => (
-          <FeatureItem key={i} feature={feat} />
+          <FeatureItem feature={feat} key={i} />
         ))}
       </div>
-    </motion.section>
-  )
+    </section>
+  );
 }

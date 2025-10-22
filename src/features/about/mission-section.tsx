@@ -2,13 +2,13 @@ export function MissionSection() {
   return (
     <section className="flex flex-col">
       <span className="text-foreground/60 text-lg">Mission and guidance.</span>
-      <h2 className="text-xl font-medium text-balance mt-1">
+      <h2 className="mt-1 text-balance font-medium text-xl">
         Creevoo help you craft websites faster and easier.
       </h2>
 
-      <span className="border-b-2 border-border border-dashed mt-6" />
+      <span className="mt-6 border-border border-b-2 border-dashed" />
 
-      <div className="flex flex-col gap-6 mt-10 text-foreground/60 leading-relaxed!">
+      <div className="mt-10 flex flex-col gap-6 text-foreground/60 leading-relaxed!">
         <p>
           Our mission is to help you{" "}
           <span className="text-foreground">
@@ -32,5 +32,5 @@ export function MissionSection() {
         </p>
       </div>
     </section>
-  )
+  );
 }
