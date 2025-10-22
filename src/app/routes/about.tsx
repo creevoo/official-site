@@ -1,19 +1,23 @@
-import { AboutSection, MissionSection, TeamSection } from "@features/about"
-import { generatedMetadata } from "@shared/libs"
+import { AboutSection, MissionSection, TeamSection } from "@features/about";
+import { generatedMetadata } from "@shared/libs";
+import { createFileRoute } from "@tanstack/react-router";
 
-export function meta() {
-  return generatedMetadata({
-    title: "About | Creevoo",
-    description: "The team behind creevo and story of our journeys",
-  })
-}
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: generatedMetadata({
+      title: "About | Creevoo",
+      description: "The team behind creevo and story of our journeys",
+    }),
+  }),
+  component: PageComponent,
+});
 
-export default function AboutPage() {
+function PageComponent() {
   return (
     <div className="flex flex-col gap-20">
       <AboutSection />
       <MissionSection />
       <TeamSection />
     </div>
-  )
+  );
 }

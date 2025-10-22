@@ -1,12 +1,28 @@
+# General
 .DS_Store
 node_modules/
+*.tsbuildinfo
 
-# React Router
-.react-router/
-build/
-
-# environment variables
+# Environment variables
 .env
+.env.local
 
-# vercel
+# Vercel
 .vercel
+
+# Vitest
+coverage
+html
+reports
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+.nitro
+.tanstack
+.output
+build
+dist
