@@ -1,17 +1,26 @@
-import { waitlistAPI } from "@shared/libs";
+import { loopsClient } from "@shared/libs";
+import { createServerFn } from "@tanstack/react-start";
+import z from "zod";
 
-export async function subscribe(values: { email: string }): Promise<void> {
-  const endpoint = "/v1/signup";
+export const joinWatlist = createServerFn()
+  .inputValidator(
+    z.object({
+      email: z.email(),
+    })
+  )
+  .handler(async (ctx): Promise<void> => {
+    const { data } = ctx;
+    const parsedName = data.email.split("@")[0];
+    const payload = {
+      email: data.email,
+      firstName: parsedName,
+      subscribed: true,
+      mailingLists: {
+        cm624i1n500pk0mjphqxo8ype: true,
+      },
+    };
 
-  const parsedName = values.email.split("@")[0];
-  const payload = {
-    email: values.email,
-    firstName: parsedName,
-    waitlist_id: 28_810,
-  };
-
-  await waitlistAPI(endpoint, {
-    method: "POST",
-    body: payload,
+    await loopsClient.post("/v1/contacts/create", {
+      ...payload,
+    });
   });
-}

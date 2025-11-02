@@ -1,5 +1,3 @@
-"use client";
-
 import { newsletterService } from "@features/newsletter";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -17,10 +15,7 @@ import { z } from "zod";
 import { SuccessJoinWaitlistDialog } from "./success-join-waitlist-dialog";
 
 const formSchema = z.object({
-  email: z
-    .string()
-    .min(2, "Must be at least 2 characters")
-    .email("Opps, your email is look bad"),
+  email: z.email("Opps, your email is look bad"),
 });
 
 export function WaitlistForm() {
@@ -35,7 +30,7 @@ export function WaitlistForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     await newsletterService
-      .subscribe(values)
+      .joinWatlist({ data: { email: values.email } })
       .then(() => {
         form.reset();
         setOpenModal(true);
@@ -65,8 +60,8 @@ export function WaitlistForm() {
             )}
           />
           <Button type="submit">
-            Join waiting list
-            <i className="fi fi-br-paper-plane" />
+            Join now
+            <i className="fi fi-sc-check-circle" />
           </Button>
         </form>
       </Form>

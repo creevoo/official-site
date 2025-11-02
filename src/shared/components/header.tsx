@@ -36,9 +36,7 @@ function Navigation() {
     <nav className="tablet:flex hidden">
       <ul className="flex items-center gap-6">
         <NavItem href={"/"}>Templates</NavItem>
-        <NavItem href={"/"}>Components</NavItem>
         <NavItem href={"/"}>Resources</NavItem>
-        <NavItem href={"/"}>Pricing</NavItem>
         <NavItem href={"/about"}>About</NavItem>
       </ul>
     </nav>
@@ -49,7 +47,7 @@ function Actions() {
   return (
     <div className="flex items-center gap-3">
       <Button variant={"secondary"}>
-        <i className="fi fi-br-bolt" />
+        <i className="fi fi-sr-bolt" />
         Unlock full access
       </Button>
     </div>

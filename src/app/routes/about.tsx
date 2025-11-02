@@ -14,10 +14,14 @@ export const Route = createFileRoute("/about")({
 
 function PageComponent() {
   return (
-    <div className="flex flex-col gap-20">
-      <AboutSection />
-      <MissionSection />
-      <TeamSection />
+    <div className="flex flex-col">
+      <div className="container mx-auto">
+        <div className="mx-auto laptop:w-6/12 tablet:w-10/12 gap-20">
+          <AboutSection />
+          <MissionSection />
+          <TeamSection />
+        </div>
+      </div>
     </div>
   );
 }

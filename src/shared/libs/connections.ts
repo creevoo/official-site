@@ -1,45 +1,10 @@
-const WAITLIST_BASE_URL = "https://api.getwaitlist.com/api";
+import axios from "axios";
 
-type Options = {
-  method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
-  headers?: HeadersInit;
-  body?: any;
-};
-
-export function createConnection(
-  baseURL: string,
-  defaultOptions: Options = {}
-) {
-  return async <T = any>(
-    endpoint: string,
-    options: Options = {}
-  ): Promise<T> => {
-    const combinedOptions: Options = {
-      method: "GET",
-      headers: {},
-      ...defaultOptions,
-      ...options,
-    };
-
-    const { method, headers, body } = combinedOptions;
-    const fetchUrl = `${baseURL}${endpoint}`;
-
-    const res = await fetch(fetchUrl, {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        ...headers,
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-
-    if (!res.ok) {
-      throw new Error("Error fetching data");
-    }
-
-    return await res.json();
-  };
-}
-
-export const waitlistAPI = createConnection(WAITLIST_BASE_URL, {});
+export const loopsClient = axios.create({
+  baseURL: "https://app.loops.so/api",
+  headers: {
+    Authorization: `Bearer ${process.env.LOOPS_API_KEY}`,
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  },
+});
