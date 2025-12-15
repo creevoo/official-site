@@ -39,7 +39,7 @@
     "tailwindcss": "^4.1.15",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.9.3",
-    "ultracite": "6.1.0",
+    "ultracite": "6.4.1",
     "vite": "^7.0.8",
     "vite-tsconfig-paths": "^5.1.4"
   }
